@@ -1,0 +1,14 @@
+# Build outputs
+/Debug/
+/Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# IDE & CubeMX temporary files
+/.settings/
+.mxproject
+*.launch
+.metadata/
