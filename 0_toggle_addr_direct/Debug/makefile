@@ -33,34 +33,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := 0_led_toggle_addr
+BUILD_ARTIFACT_NAME := 0_toggle_addr_direct
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-0_led_toggle_addr.elf \
+0_toggle_addr_direct.elf \
 
 MAP_FILES += \
-0_led_toggle_addr.map \
+0_toggle_addr_direct.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-0_led_toggle_addr.list \
+0_toggle_addr_direct.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: 0_led_toggle_addr.elf secondary-outputs
+main-build: 0_toggle_addr_direct.elf secondary-outputs
 
 # Tool invocations
-0_led_toggle_addr.elf 0_led_toggle_addr.map: $(OBJS) $(USER_OBJS) C:\STM32\ Bare-Metal\Documents\ STM32F411\0_led_toggle_addr\STM32F411RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "0_led_toggle_addr.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\STM32 Bare-Metal\Documents STM32F411\0_led_toggle_addr\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="0_led_toggle_addr.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+0_toggle_addr_direct.elf 0_toggle_addr_direct.map: $(OBJS) $(USER_OBJS) C:\Users\Wyatt\ Porter\Documents\Embedded-C\Embedded_Projects\0_toggle_addr_direct\STM32F411RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "0_toggle_addr_direct.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Wyatt Porter\Documents\Embedded-C\Embedded_Projects\0_toggle_addr_direct\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="0_toggle_addr_direct.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -69,14 +69,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-0_led_toggle_addr.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "0_led_toggle_addr.list"
+0_toggle_addr_direct.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "0_toggle_addr_direct.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) 0_led_toggle_addr.elf 0_led_toggle_addr.list 0_led_toggle_addr.map default.size.stdout
+	-$(RM) 0_toggle_addr_direct.elf 0_toggle_addr_direct.list 0_toggle_addr_direct.map default.size.stdout
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)
